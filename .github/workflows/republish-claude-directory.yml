@@ -13,7 +13,8 @@
 # republish-from-source.yml: the built-in GITHUB_TOKEN may push to this
 # repository, and PDF-Tools is public, so no cross-repo credential is needed.
 #
-# The build is small (no node_modules), so it builds every hour.
+# The build is small (no node_modules in the plugin; about two minutes with the
+# smoke install), so it builds every hour rather than checking freshness first.
 # publish-claude-plugin.mjs commits only when something the plugin ships has
 # changed, so a docs-only source commit publishes nothing and the directory
 # gets no empty new version to scan. The first run creates the branch.
@@ -44,39 +45,54 @@ jobs:
           path: source
           # The plugin version comes from `git describe`, which needs tags.
           fetch-depth: 0
+          # Nothing here pushes to PDF-Tools; don't leave a token in its .git.
+          persist-credentials: false
 
       # Not actions/checkout: that would check out the 177 MB default branch
       # first, and it can't start from a branch that doesn't exist yet.
+      # This repository is public, so reading it needs no token. The push token
+      # is added in the publish step, after the dependency install.
       - name: Check out the claude-directory branch, creating it the first time
-        env:
-          TOKEN: ${{ github.token }}
         run: |
           git init -q dist-repo
           cd dist-repo
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin claude-directory >/dev/null; then
+          status=0
+          git ls-remote --exit-code --heads origin claude-directory >/dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
             git fetch -q --depth 1 origin claude-directory
             git checkout -q -b claude-directory FETCH_HEAD
-          else
+          elif [ "$status" -eq 2 ]; then
             echo "claude-directory does not exist yet; this run creates it as an orphan branch."
             git symbolic-ref HEAD refs/heads/claude-directory
+          else
+            echo "could not list this repository's branches (git exit $status)" >&2
+            exit 1
           fi
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22.12
 
+      # --ignore-scripts: no dependency install script runs in this job. The
+      # build needs none of them, and the job will hold a push token.
       - name: Install source dependencies
         working-directory: source
-        run: npm ci
+        run: npm ci --ignore-scripts
 
+      # --committed-ui ships the viewer bundle committed at this source commit
+      # instead of rebuilding it, so the published bytes are what PROVENANCE.md
+      # names and a drifted bundle can't leave the tree dirty.
       - name: Build the Claude plugin
         working-directory: source
-        run: npm run build:claude-plugin -- --marketplace Open-Document-Alliance/pdf-tools-plugin#claude-directory
+        run: npm run build:claude-plugin -- --committed-ui --marketplace Open-Document-Alliance/pdf-tools-plugin#claude-directory
 
       - name: Publish to claude-directory
         working-directory: source
-        run: npm run publish:claude-plugin -- "$GITHUB_WORKSPACE/dist-repo" --push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git -C "$GITHUB_WORKSPACE/dist-repo" config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          npm run publish:claude-plugin -- "$GITHUB_WORKSPACE/dist-repo" --push
