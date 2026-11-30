@@ -87,7 +87,7 @@ jobs:
       # names and a drifted bundle can't leave the tree dirty.
       - name: Build the Claude plugin
         working-directory: source
-        run: npm run build:claude-plugin -- --committed-ui --marketplace Open-Document-Alliance/pdf-tools-plugin#claude-directory
+        run: node scripts/build-claude-plugin.mjs --committed-ui --marketplace Open-Document-Alliance/pdf-tools-plugin#claude-directory
 
       - name: Publish to claude-directory
         working-directory: source
@@ -95,4 +95,4 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           git -C "$GITHUB_WORKSPACE/dist-repo" config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          npm run publish:claude-plugin -- "$GITHUB_WORKSPACE/dist-repo" --push
+          node scripts/publish-claude-plugin.mjs "$GITHUB_WORKSPACE/dist-repo" --push
