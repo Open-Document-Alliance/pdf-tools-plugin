@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF Tools Workflow"
+  short_description: "Read, compare, fill and organize PDFs"
+  default_prompt: "Use $pdf-tools-workflow to help me read or edit these PDFs, preserve the originals, and check the results."

@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "plugin": "0.16.1+3.g514fbcc",
+  "digest": "21bcf1dec9a80bc561125e65c78a62062c3b9748b5a487ed0cb713c1bb0a3f2d",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "c58a668fe4feb0e2b9bdfd56c09ffe91f795b4d9ccabed49db3bdce0be7ba218"
+    },
+    {
+      "path": "dist-ui/index.html",
+      "sha256": "bd8404415b28ec18b72933eda70d49b9c3931ee4b119d957fe410141dffce061"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "b61a2e5bf35430a681ea6c0f4ac9fc442bd0f5d3be4d05a3d1471f41a170770a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "f809fb97238577ae3d02aeab4ad83de2deccc03cef3eda4e0b3358f408fc0bab"
+    },
+    {
+      "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/SKILL.md",
+      "sha256": "c0274e01047a08313fa147cc1a4ac44879c4c76be7c2c5bd31e77405e31d60d9"
+    },
+    {
+      "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/agents/openai.yaml",
+      "sha256": "9bc346be6b499d4f2b61ec5758c5eb56506bbd57e97384e4fb719b1d0b7812f0"
+    },
+    {
+      "path": "scripts/eval-strict-json.mjs",
+      "sha256": "8ba4a3f37419c573e0e288f092f372e4d72d7ad5ee4090b4d07da765437c9bbe"
+    },
+    {
+      "path": "scripts/verified-extraction-proposal.mjs",
+      "sha256": "6d0d7f756e2576b36b5257be6a1b91b1c3c2772fbda800741248558eb9d27736"
+    },
+    {
+      "path": "scripts/verified-extraction-workspace.mjs",
+      "sha256": "930613a246ae31b7d3f0c3dbf329ecab3d958a825cdf9821c098caa642d84fb7"
+    },
+    {
+      "path": "server/accessibility-inspection.js",
+      "sha256": "2cb0a2d7dd89427a07962df502e861f2d8f77057d5762b58abdeb66d05aaad70"
+    },
+    {
+      "path": "server/bounded-pdf-file.js",
+      "sha256": "8a0afaa8e27226ee212c179a4789085063e156492c388047cfe4b2975038f0ba"
+    },
+    {
+      "path": "server/csv-export.js",
+      "sha256": "e25a1255fa3f49a479e2dc031dcbb25f073c9240ce014d88e4536ced4443f9fa"
+    },
+    {
+      "path": "server/decode-budget.js",
+      "sha256": "6f271f7bc29c4a2cb01f6872a7a11a8891ab6ab5d13699a27b28535f7e993a10"
+    },
+    {
+      "path": "server/decode-memory-guard.js",
+      "sha256": "515d90b8403bb13a5f234a8e22e3ce461eac4ae591978faab52bd9ca8ec71644"
+    },
+    {
+      "path": "server/document-map.js",
+      "sha256": "4ee57ff58132e02a368ccc03edc97f3dd63f28ab8e30948e98e1cba9edc289e3"
+    },
+    {
+      "path": "server/download-transport.js",
+      "sha256": "a02df5ec1265eeeb115dcb4e1ad65d8695ef3f730a104c0833454a9a3efdce19"
+    },
+    {
+      "path": "server/extraction-review.js",
+      "sha256": "4c2acc1aec408056b93ca82d654488ea8dceb7a33a38b17fe20b07a8cdd06f7d"
+    },
+    {
+      "path": "server/helpers.js",
+      "sha256": "c701da0387d6c8e12ca76a824ea909d1437b8856856860d4474bdf83d7b44dca"
+    },
+    {
+      "path": "server/host-pdf-import.js",
+      "sha256": "03af47eb52896514499f1f1cd6c162687e16582b8181465e94c9dd56889515f6"
+    },
+    {
+      "path": "server/incremental-update.js",
+      "sha256": "852673a8a8dbe77b55760eb3b118385d12f15d09f6570b2220e129a84c56ff23"
+    },
+    {
+      "path": "server/index.js",
+      "sha256": "720c11b5a677c636d5627e315d031d89c5cd20587ef1a427286cec1667f542af"
+    },
+    {
+      "path": "server/layout-extraction.js",
+      "sha256": "73448ebadf2fc8f6dad6048334fea90450bcfd9a9ab7d174c930e292e129834e"
+    },
+    {
+      "path": "server/local-ocr-jobs.js",
+      "sha256": "b12eaea73babdefac24aa1a8b5a775c22d3fb006b1838d2b5fd5586e6100a40c"
+    },
+    {
+      "path": "server/local-ocr-tools.js",
+      "sha256": "11b0b849a35204eb67dd12c1db615927e2700e7b7e1073e12e6aa4719d25d651"
+    },
+    {
+      "path": "server/lumin-client-identity.js",
+      "sha256": "7871f7a7e2dc86f8b87ef86913edbf8aedde3cedc03ae3dff090d9260beb62a1"
+    },
+    {
+      "path": "server/lumin-oauth-loopback.js",
+      "sha256": "6ed6702c8ab3afef06bab364460377577ac13b9a724c96cb9bd75a0cba2baa55"
+    },
+    {
+      "path": "server/lumin-sign-v1-mapper.js",
+      "sha256": "0d3d02888131bed876b6945d7b1d2129cee16e0dafe1ad42ce8abf78be84eb81"
+    },
+    {
+      "path": "server/lumin-sign-v1-operation.js",
+      "sha256": "589e48193c1fe220096cb3e97faed243fdaac47513f69348bc4649d33ef2e796"
+    },
+    {
+      "path": "server/lumin-sign-v1-transport.js",
+      "sha256": "20340be49b792bfc0d011475eab6996feb59cd75f3b87330bc1f679b4f659aef"
+    },
+    {
+      "path": "server/lumin-signing-tools.js",
+      "sha256": "9c381ed744f746a452c2891412ee8624015449eee8c993a2920cef4d0cbf6660"
+    },
+    {
+      "path": "server/markdown-conversion.js",
+      "sha256": "988a3b3b4c9ebb27b66a63cd2703dd002519935c8dd8660a8af78f53621b257a"
+    },
+    {
+      "path": "server/markdown-output-transaction.js",
+      "sha256": "c23131d50ad75542aa27a2c40becb5e427c84d69a16d378ddbb40e7d5f6fe360"
+    },
+    {
+      "path": "server/outline-carry.js",
+      "sha256": "7b3d05f9664080860ed84e26a2fb90b2aead57955dd5061f040cca045139e5d6"
+    },
+    {
+      "path": "server/output-schemas.js",
+      "sha256": "6be3a51ac4590d7d5ead606613e6bc0a87881bb72eb33e604aa517001ac35231"
+    },
+    {
+      "path": "server/page-label-carry.js",
+      "sha256": "fd002f0d1d5a1afa2abc7567a80385a46deeaec1213cb8ffc366fc40fe0eb491"
+    },
+    {
+      "path": "server/pdf-comparison.js",
+      "sha256": "db1c91bd87e308f1ff4d071eb32ee57ac9cd4f621d2d07419d0989df4c6681f6"
+    },
+    {
+      "path": "server/pdf-lib-rss-monitor.js",
+      "sha256": "90c51c050001379e7c832c45a5275185ca42346ddff939c7dfa2eca80ad5d538"
+    },
+    {
+      "path": "server/pdf-lib-subprocess.js",
+      "sha256": "a7faa8ef35aad3c1f605585a5400ff29bf070a4dab3a0e6fa08e819334f5ed61"
+    },
+    {
+      "path": "server/pdf-lib-worker.js",
+      "sha256": "f4b29fa9968d732d6fa75970f6c7b6701a4417b134647938272a948f7d7e6075"
+    },
+    {
+      "path": "server/pdf-observations.js",
+      "sha256": "c09ed164121de539fcf3dc756d6cec562d6a6080b2f64b2457cb3c2b989cf564"
+    },
+    {
+      "path": "server/pdfjs-bounded.js",
+      "sha256": "366ac31684ec37111cd730b36b8d7f6f8bd0e3c3616eecbb0665536ce55c36d5"
+    },
+    {
+      "path": "server/pdfjs-subprocess.js",
+      "sha256": "de1a85e7f4c5f53e6d60402fc9874c3d4f47a847ca5502ea594faabb4abebd7a"
+    },
+    {
+      "path": "server/pdfjs-worker.js",
+      "sha256": "bbe1fd0e064f3aea17e354f7dc857511af765a07dab2f9c148ce7cfe1728f9db"
+    },
+    {
+      "path": "server/private-pdf-credentials.js",
+      "sha256": "f4dff20ec438c8727e84c8b910742f8582bb4303806ac464cef392c8eef89d75"
+    },
+    {
+      "path": "server/qpdf-decrypt-worker.js",
+      "sha256": "f7904ef3c546b4f0d7529aa6f06878fe9f575d799ec09536ecdda24826744a06"
+    },
+    {
+      "path": "server/qpdf-decrypt.js",
+      "sha256": "daa77fce31c25cb65ab678058fde8cb881e36667d3b96cc48ff2a10bbbac17b1"
+    },
+    {
+      "path": "server/resource-uri.js",
+      "sha256": "3af0088dd266278c36c08b9699073cfa6683755bbd4e5834034aa8f291d8d31c"
+    },
+    {
+      "path": "server/signature-state.js",
+      "sha256": "1ec79e6f770bca76581b98b3ac3857af0f985cf2e5e5b1dad395fc6bec6f38f2"
+    },
+    {
+      "path": "server/skill-files.js",
+      "sha256": "20d9e70a968e1b4783baf32ddfbf328b828775352f3e1458fab3ced9b06b4442"
+    },
+    {
+      "path": "server/skills.js",
+      "sha256": "7038446deeea64c29b1386536e43835cad8c840b01d6d2859bad8c95f6872ec3"
+    },
+    {
+      "path": "server/stderr-suppression.js",
+      "sha256": "39c37524a47708d46798e7a0f4084ba3b4f693193d85f239596bde5f2b5bd2c1"
+    },
+    {
+      "path": "server/table-proposal-verification.js",
+      "sha256": "ef40501b2afbe4cd2adfa80480344783bbec1a00e8e9850086a5d044231d1f53"
+    },
+    {
+      "path": "server/type3-cm-pk-reference.js",
+      "sha256": "6146a784ce83afbd89c40c435a961320752859253f26279780199eb7000f57dd"
+    },
+    {
+      "path": "server/type3-cm-reference.js",
+      "sha256": "59ddf76aa7cfca1247cd2eb44c0768bfb4f7f326d7847280bb63103b5959cfda"
+    },
+    {
+      "path": "server/verified-extraction-tools.js",
+      "sha256": "0fff7b01521857afca2cf82877ed05a8312544cc7af2e251a9e564bb9879dd2c"
+    },
+    {
+      "path": "server/xmp-metadata.js",
+      "sha256": "446eda70381f287003a77c144f625991466a7dcca5b24a8156b5cdcd7e0bbaeb"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/BUILD-INPUTS.json",
+      "sha256": "2290fb8dfa4fcb4ee86863b08eaf76941f93865b79567e56c4b87d27a8123241"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/THIRD_PARTY_VERSIONS.txt",
+      "sha256": "3ddd6112d28f0bbf739c368b965514de35b0db7891460d26a59d3743b9c59763"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/COMPILER-RT-LICENSE.txt",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/EMSCRIPTEN-LICENSE.txt",
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/LIBCXX-LICENSE.txt",
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/LIBCXXABI-LICENSE.txt",
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/LIBJPEG-TURBO-LICENSE.md",
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/LIBUNWIND-LICENSE.txt",
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/MUSL-COPYRIGHT.txt",
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/QPDF-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/QPDF-NOTICE.md",
+      "sha256": "b207f65a9e5491195ded63b2941199b19a4d30148871f2742c88eae7bfc513a6"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/ZLIB-LICENSE.txt",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/licenses/manifest.json",
+      "sha256": "aa8cb0982c2a2575623bf3750b25b0d1386e7cb36eeb7be728ed8a9b4b96d5c5"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/qpdf.mjs",
+      "sha256": "0c087b0d6ed0b57dd24a8b82e081207809dd97edff618d753c39a5639dcdc7c3"
+    },
+    {
+      "path": "vendor/qpdf-wasm/runtime/qpdf.wasm",
+      "sha256": "36830fb93e3f8a8a9bf4e8352b8b9b5f9ef1a25702b2eeaae0b52ab0b6746e6f"
+    }
+  ]
+}

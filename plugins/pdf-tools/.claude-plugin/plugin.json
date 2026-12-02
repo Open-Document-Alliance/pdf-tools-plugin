@@ -1,0 +1,31 @@
+{
+  "name": "pdf-tools",
+  "displayName": "PDF Tools",
+  "version": "0.16.1+3.g514fbcc",
+  "description": "Read, search, convert, fill, merge, split, rotate and compare PDFs. Chat uses the hosted service, which processes each request without storing documents; Claude Code and local Cowork also get the full local server, which keeps files on your machine unless you confirm a Lumin signing request.",
+  "author": {
+    "name": "Open Document Alliance",
+    "url": "https://www.opendocuments.ai"
+  },
+  "homepage": "https://github.com/Open-Document-Alliance/PDF-Tools",
+  "repository": "https://github.com/Open-Document-Alliance/PDF-Tools",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "privacyPolicyUrl": "https://www.opendocuments.ai/privacy-policy",
+  "network": {
+    "hosts": [
+      "mcp.opendocuments.ai",
+      "registry.npmjs.org",
+      "auth.luminpdf.com",
+      "api.luminpdf.com"
+    ]
+  },
+  "keywords": [
+    "pdf",
+    "forms",
+    "documents",
+    "markdown",
+    "signature",
+    "extraction"
+  ]
+}

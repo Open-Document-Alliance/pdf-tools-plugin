@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pdf-tools": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime/start.mjs"
+      ]
+    },
+    "pdf-tools-hosted": {
+      "type": "http",
+      "url": "https://mcp.opendocuments.ai/mcp"
+    }
+  }
+}
