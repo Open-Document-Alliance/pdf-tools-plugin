@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.16.1+31.g99ee6dc",
-  "digest": "8ea2026abfae24fc56d0f6dcdaa0521f6cc6fbb25df597cdaf25fbcdfff9997f",
+  "plugin": "0.16.1+49.g68e8a44",
+  "digest": "85ff78db84ec8ee2f8db1c7f2e90af1f8d81f57dc0091b44e57def3606dfafdd",
   "files": [
     {
       "path": "LICENSE",
@@ -71,7 +71,7 @@
     },
     {
       "path": "server/elicitation.js",
-      "sha256": "2757fc7cb8423b56680361424e681b46f50799f9cba3ffe51cf6b4e5c0a78d98"
+      "sha256": "7ea83614ee8b0624b4ec6e75d1574cbf9310a5770fe6496b296e0961fe452c6f"
     },
     {
       "path": "server/extraction-review.js",
@@ -79,7 +79,7 @@
     },
     {
       "path": "server/helpers.js",
-      "sha256": "5b6f357c2ea506f0a89cfda5884bdee83ba201b99cb736ca55af2b31281911f7"
+      "sha256": "0b4775ee3ebb9ecf2100ae6e026fca09b6855bb992aac763dbe21b7fbb767974"
     },
     {
       "path": "server/host-pdf-import.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "3d88c5c65946e598ed9a6ebdac0a907693fcb8663efa2a0298693311fc805d7e"
+      "sha256": "06be7bf76c952dc7c91fd35d14a182da2b78c327bec492153abb2f3c6851ad4e"
     },
     {
       "path": "server/layout-extraction.js",
@@ -99,7 +99,7 @@
     },
     {
       "path": "server/local-ocr-jobs.js",
-      "sha256": "b12eaea73babdefac24aa1a8b5a775c22d3fb006b1838d2b5fd5586e6100a40c"
+      "sha256": "2f4d6ad21ac973d2d2b7805e8b67031919008981007e5d7c05f13164ce6f9f80"
     },
     {
       "path": "server/local-ocr-tools.js",
@@ -159,7 +159,7 @@
     },
     {
       "path": "server/pdf-lib-subprocess.js",
-      "sha256": "a7faa8ef35aad3c1f605585a5400ff29bf070a4dab3a0e6fa08e819334f5ed61"
+      "sha256": "931df85a7093bad44e133535985b2e1916df66c1a2489950976c13b86c4385a8"
     },
     {
       "path": "server/pdf-lib-worker.js",
@@ -175,7 +175,7 @@
     },
     {
       "path": "server/pdfjs-subprocess.js",
-      "sha256": "de1a85e7f4c5f53e6d60402fc9874c3d4f47a847ca5502ea594faabb4abebd7a"
+      "sha256": "04648896bb0ece83272626ebedd608f13515b102d6ec5ab6c1deec365543fa27"
     },
     {
       "path": "server/pdfjs-worker.js",
@@ -210,12 +210,20 @@
       "sha256": "7038446deeea64c29b1386536e43835cad8c840b01d6d2859bad8c95f6872ec3"
     },
     {
+      "path": "server/slot-refusals.js",
+      "sha256": "cb2f9ea2539b19887520de1f0d4b061af6a60ecb03b519d198a191196c26272a"
+    },
+    {
       "path": "server/stderr-suppression.js",
       "sha256": "39c37524a47708d46798e7a0f4084ba3b4f693193d85f239596bde5f2b5bd2c1"
     },
     {
       "path": "server/table-proposal-verification.js",
       "sha256": "ef40501b2afbe4cd2adfa80480344783bbec1a00e8e9850086a5d044231d1f53"
+    },
+    {
+      "path": "server/tasks.js",
+      "sha256": "02d68f70083cd05a473c7b6f63f91d470a430a6c60a14d4e96eb2df3b020d81b"
     },
     {
       "path": "server/type3-cm-pk-reference.js",
