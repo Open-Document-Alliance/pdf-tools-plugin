@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.16.1+18.g3b2c834",
-  "digest": "62a6468df71826b67d7d68f628913c8dcbf278c27b7458beb5c9c51fac6f6367",
+  "plugin": "0.16.1+31.g99ee6dc",
+  "digest": "8ea2026abfae24fc56d0f6dcdaa0521f6cc6fbb25df597cdaf25fbcdfff9997f",
   "files": [
     {
       "path": "LICENSE",
@@ -23,7 +23,7 @@
     },
     {
       "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/SKILL.md",
-      "sha256": "c0274e01047a08313fa147cc1a4ac44879c4c76be7c2c5bd31e77405e31d60d9"
+      "sha256": "94d06162e7d6521177f54ec01b596a09cd34c828e15d261b086cc61948ac8681"
     },
     {
       "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/agents/openai.yaml",
@@ -70,12 +70,16 @@
       "sha256": "a02df5ec1265eeeb115dcb4e1ad65d8695ef3f730a104c0833454a9a3efdce19"
     },
     {
+      "path": "server/elicitation.js",
+      "sha256": "2757fc7cb8423b56680361424e681b46f50799f9cba3ffe51cf6b4e5c0a78d98"
+    },
+    {
       "path": "server/extraction-review.js",
       "sha256": "4c2acc1aec408056b93ca82d654488ea8dceb7a33a38b17fe20b07a8cdd06f7d"
     },
     {
       "path": "server/helpers.js",
-      "sha256": "c701da0387d6c8e12ca76a824ea909d1437b8856856860d4474bdf83d7b44dca"
+      "sha256": "5b6f357c2ea506f0a89cfda5884bdee83ba201b99cb736ca55af2b31281911f7"
     },
     {
       "path": "server/host-pdf-import.js",
@@ -87,7 +91,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "720c11b5a677c636d5627e315d031d89c5cd20587ef1a427286cec1667f542af"
+      "sha256": "3d88c5c65946e598ed9a6ebdac0a907693fcb8663efa2a0298693311fc805d7e"
     },
     {
       "path": "server/layout-extraction.js",
@@ -139,7 +143,7 @@
     },
     {
       "path": "server/output-schemas.js",
-      "sha256": "6be3a51ac4590d7d5ead606613e6bc0a87881bb72eb33e604aa517001ac35231"
+      "sha256": "718da5781819f098fcfdf0dcb2ffaeccd4935a34258fba4842308c2f82e2bb44"
     },
     {
       "path": "server/page-label-carry.js",
@@ -179,7 +183,7 @@
     },
     {
       "path": "server/private-pdf-credentials.js",
-      "sha256": "f4dff20ec438c8727e84c8b910742f8582bb4303806ac464cef392c8eef89d75"
+      "sha256": "8daf0987f7ef2a34463de72aa9e8f0efdbaeeab9410085e5457bcba87e439ba0"
     },
     {
       "path": "server/qpdf-decrypt-worker.js",
@@ -224,6 +228,10 @@
     {
       "path": "server/verified-extraction-tools.js",
       "sha256": "0fff7b01521857afca2cf82877ed05a8312544cc7af2e251a9e564bb9879dd2c"
+    },
+    {
+      "path": "server/write-plan.js",
+      "sha256": "c8ce8e7081c5c06cd58bf21a51c89608a1716bd784046de3786245b5978e1c6c"
     },
     {
       "path": "server/xmp-metadata.js",
