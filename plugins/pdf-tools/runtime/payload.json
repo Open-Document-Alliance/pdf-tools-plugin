@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.16.1+3.g514fbcc",
-  "digest": "21bcf1dec9a80bc561125e65c78a62062c3b9748b5a487ed0cb713c1bb0a3f2d",
+  "plugin": "0.16.1+18.g3b2c834",
+  "digest": "62a6468df71826b67d7d68f628913c8dcbf278c27b7458beb5c9c51fac6f6367",
   "files": [
     {
       "path": "LICENSE",
@@ -13,11 +13,13 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "b61a2e5bf35430a681ea6c0f4ac9fc442bd0f5d3be4d05a3d1471f41a170770a"
+      "sha256": "b61a2e5bf35430a681ea6c0f4ac9fc442bd0f5d3be4d05a3d1471f41a170770a",
+      "from": "runtime/install/package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "f809fb97238577ae3d02aeab4ad83de2deccc03cef3eda4e0b3358f408fc0bab"
+      "sha256": "f809fb97238577ae3d02aeab4ad83de2deccc03cef3eda4e0b3358f408fc0bab",
+      "from": "runtime/install/package.json"
     },
     {
       "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/SKILL.md",
