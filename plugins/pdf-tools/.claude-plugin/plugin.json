@@ -1,0 +1,24 @@
+{
+  "name": "pdf-tools",
+  "displayName": "PDF Tools",
+  "version": "0.17.0",
+  "description": "Read, search and convert PDFs, fill forms, and select, rotate or merge pages into new copies, using the hosted PDF Tools server. This edition runs nothing on your computer. For files on your computer, use the full PDF Tools plugin or the PDF Tools desktop extension.",
+  "author": {
+    "name": "Open Document Alliance",
+    "url": "https://www.opendocuments.ai"
+  },
+  "homepage": "https://github.com/Open-Document-Alliance/PDF-Tools/blob/master/remote-mcp.md",
+  "repository": "https://github.com/Open-Document-Alliance/PDF-Tools",
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "forms",
+    "documents",
+    "markdown"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/Open-Document-Alliance/PDF-Tools/blob/master/remote-mcp.md",
+  "supportUrl": "https://github.com/Open-Document-Alliance/PDF-Tools/issues",
+  "privacyPolicyUrl": "https://www.opendocuments.ai/privacy-policy",
+  "termsOfServiceUrl": "https://www.opendocuments.ai/terms-of-service"
+}
