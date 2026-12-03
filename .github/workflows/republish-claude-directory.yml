@@ -1,4 +1,12 @@
-# Keep the claude-directory branch in step with PDF-Tools master.
+# Keep the claude-directory branch in step with the latest PDF-Tools release.
+#
+# It builds from the highest release tag (vX.Y.Z, no pre-release suffix), never
+# from master. Marketplace users and the Claude directory pick up whatever this
+# branch holds, so only code that has passed the release gates may reach it.
+# Each run reads the tags again, so a new release is published within the hour
+# without editing this file. A release made before the Claude publish script
+# existed (v0.16.1 and earlier) has nothing to publish; the run says so and
+# leaves the branch alone.
 #
 # The Claude directory lists a plugin from one folder of one branch and stops
 # validating a branch that archives over 50 MiB. This repository's default
@@ -37,22 +45,46 @@ jobs:
   republish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out PDF-Tools source
+      - name: Find the latest PDF-Tools release tag
+        id: release
+        run: |
+          tag=$(git ls-remote --tags --refs https://github.com/Open-Document-Alliance/PDF-Tools.git 'v*' \
+            | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -z "$tag" ]; then
+            echo "no vX.Y.Z release tag found in PDF-Tools" >&2
+            exit 1
+          fi
+          echo "Latest release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check out PDF-Tools source at that tag
         uses: actions/checkout@v4
         with:
           repository: Open-Document-Alliance/PDF-Tools
-          ref: master
+          ref: refs/tags/${{ steps.release.outputs.tag }}
           path: source
           # The plugin version comes from `git describe`, which needs tags.
           fetch-depth: 0
           # Nothing here pushes to PDF-Tools; don't leave a token in its .git.
           persist-credentials: false
 
+      - name: Check that the release can publish the Claude plugin
+        id: publishable
+        working-directory: source
+        run: |
+          if [ -f scripts/publish-claude-plugin.mjs ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::${{ steps.release.outputs.tag }} predates the Claude publish script; nothing to publish until the next release."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # Not actions/checkout: that would check out the 177 MB default branch
       # first, and it can't start from a branch that doesn't exist yet.
       # This repository is public, so reading it needs no token. The push token
       # is added in the publish step, after the dependency install.
       - name: Check out the claude-directory branch, creating it the first time
+        if: steps.publishable.outputs.ready == 'true'
         run: |
           git init -q dist-repo
           cd dist-repo
@@ -73,12 +105,14 @@ jobs:
           fi
 
       - uses: actions/setup-node@v4
+        if: steps.publishable.outputs.ready == 'true'
         with:
           node-version: 22.12
 
       # --ignore-scripts: no dependency install script runs in this job. The
       # build needs none of them, and the job will hold a push token.
       - name: Install source dependencies
+        if: steps.publishable.outputs.ready == 'true'
         working-directory: source
         run: npm ci --ignore-scripts
 
@@ -86,10 +120,12 @@ jobs:
       # instead of rebuilding it, so the published bytes are what PROVENANCE.md
       # names and a drifted bundle can't leave the tree dirty.
       - name: Build the Claude plugin
+        if: steps.publishable.outputs.ready == 'true'
         working-directory: source
         run: node scripts/build-claude-plugin.mjs --committed-ui --marketplace Open-Document-Alliance/pdf-tools-plugin#claude-directory
 
       - name: Publish to claude-directory
+        if: steps.publishable.outputs.ready == 'true'
         working-directory: source
         env:
           TOKEN: ${{ github.token }}
