@@ -96,14 +96,15 @@ Each result is a new copy. The PDF you supplied is never changed.
 
 ## Limits
 
-- Give each PDF as a public link, or let Claude send it inline. The hosted server can't see files or folders on your computer, and this edition receives no file attachments. Sending a PDF from your computer inline uploads it to the hosted server, so Claude asks first.
-- Reading, search and Markdown cover up to 10 pages per call. Linked PDFs can be up to 25 MB and 200 pages; inline PDFs and returned copies up to about 3 MB.
+- Give each PDF as a public link, up to 25 MB and 200 pages. The hosted server can't see files or folders on your computer, and this edition receives no file attachments.
+- Claude can also send a small PDF inline, which uploads it to the hosted server, so Claude asks first. Claude has to write inline data out in full, so this suits only small files, well under the server's 3 MB inline limit. New copies come back the same way, so saving one works for small PDFs.
+- Reading, search and Markdown cover up to 10 pages per call.
 - No OCR, so scanned pages without a text layer come back empty. Encrypted PDFs are refused.
 - Merging PDFs needs file attachments, so it isn't available in this edition.
 
 ## Files on your computer
 
-For PDFs on your own computer, larger files, encrypted files or merging, use one of the editions that runs the full local PDF Tools server, which keeps files on your machine:
+For PDFs on your own computer, anything but small files, encrypted files or merging, use one of the editions that runs the full local PDF Tools server, which keeps files on your machine:
 
 - **Claude Code:** the full PDF Tools plugin, from this repository's marketplace: \`${FULL_PLUGIN_INSTALL}\`. Install one edition or the other, not both.
 - **Claude Desktop:** the PDF Tools desktop extension, under Settings > Extensions.
