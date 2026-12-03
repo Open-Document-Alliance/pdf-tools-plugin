@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.16.1+49.g68e8a44",
-  "digest": "85ff78db84ec8ee2f8db1c7f2e90af1f8d81f57dc0091b44e57def3606dfafdd",
+  "plugin": "0.16.1+59.g92bf717",
+  "digest": "92b11bbe9d5fb045decbe076f6db0dc60bb930bdd0cc25040d5d688eb698f80f",
   "files": [
     {
       "path": "LICENSE",
@@ -71,7 +71,7 @@
     },
     {
       "path": "server/elicitation.js",
-      "sha256": "7ea83614ee8b0624b4ec6e75d1574cbf9310a5770fe6496b296e0961fe452c6f"
+      "sha256": "dd01523c52ddfdad45f6e3a0eb9cd6c7629f2874f674b3e04083858bcbaff4bf"
     },
     {
       "path": "server/extraction-review.js",
@@ -79,7 +79,7 @@
     },
     {
       "path": "server/helpers.js",
-      "sha256": "0b4775ee3ebb9ecf2100ae6e026fca09b6855bb992aac763dbe21b7fbb767974"
+      "sha256": "933f0976fb32fd473e4702cbcd7a6e487a47da61219a850017c4860ebd635780"
     },
     {
       "path": "server/host-pdf-import.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "06be7bf76c952dc7c91fd35d14a182da2b78c327bec492153abb2f3c6851ad4e"
+      "sha256": "cd00dca18979f9ef97a2994ced802d0645196da1d2ed0bc1fb78f2d7fbe81666"
     },
     {
       "path": "server/layout-extraction.js",
@@ -239,7 +239,7 @@
     },
     {
       "path": "server/write-plan.js",
-      "sha256": "c8ce8e7081c5c06cd58bf21a51c89608a1716bd784046de3786245b5978e1c6c"
+      "sha256": "fbe897e6b87f0a64014eda7992e85c29e9fa5153ead85b9a49d0b57cd4a45b09"
     },
     {
       "path": "server/xmp-metadata.js",
