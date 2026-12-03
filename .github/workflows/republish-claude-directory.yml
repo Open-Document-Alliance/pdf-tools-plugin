@@ -164,12 +164,15 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # Only the build script, not the 177 MB Codex plugin on this branch.
-      - name: Check out the listing build script
+      # Only the build script and this edition's skill, not the 177 MB Codex
+      # plugin on this branch.
+      - name: Check out the listing build script and skill
         uses: actions/checkout@v4
         with:
           path: tools
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            .github/listing
           persist-credentials: false
 
       - name: Check out the claude-directory-listing branch, creating it the first time
