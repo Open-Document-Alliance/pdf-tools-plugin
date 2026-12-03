@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.16.1+59.g92bf717",
-  "digest": "92b11bbe9d5fb045decbe076f6db0dc60bb930bdd0cc25040d5d688eb698f80f",
+  "plugin": "0.16.1+63.g8052ad4",
+  "digest": "229fd2405094f761c745527884a591cd79b2f1837dc7414d025728e05c91378b",
   "files": [
     {
       "path": "LICENSE",
@@ -79,7 +79,7 @@
     },
     {
       "path": "server/helpers.js",
-      "sha256": "933f0976fb32fd473e4702cbcd7a6e487a47da61219a850017c4860ebd635780"
+      "sha256": "8de47a22779ac98c6501cdc97dc31a24e756861b44af63c57a6e829a5654910e"
     },
     {
       "path": "server/host-pdf-import.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "cd00dca18979f9ef97a2994ced802d0645196da1d2ed0bc1fb78f2d7fbe81666"
+      "sha256": "810a3d7f65f181158b68642a14f172bc245e6ada5ece7c6c2e4b7dc0d3dcfa32"
     },
     {
       "path": "server/layout-extraction.js",
