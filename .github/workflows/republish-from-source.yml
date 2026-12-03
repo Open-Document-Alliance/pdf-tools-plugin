@@ -1,4 +1,10 @@
-# Keep this distribution repository in step with PDF-Tools master.
+# Keep this distribution repository in step with the latest PDF-Tools release.
+#
+# It builds from the highest release tag (vX.Y.Z, no pre-release suffix), never
+# from master, so only code that has passed the release gates reaches Codex
+# users. Each run reads the tags again, so a new release is published within the
+# hour. A security fix reaches users through a patch release, which docs/RELEASE.md
+# in PDF-Tools requires within one working day of the fix merging.
 #
 # Why this lives here rather than in the source repository. Publishing needs a
 # push to THIS repo, and a workflow in PDF-Tools would need a cross-repo
@@ -7,7 +13,7 @@
 # repository, and PDF-Tools is public so reading it needs no secret at all.
 #
 # What it replaces. Publishing was a manual `npm run publish:plugin`, so this
-# repository silently lagged master until a person remembered (#130). That is not
+# repository silently lagged source until a person remembered (PDF-Tools #130). That is not
 # hypothetical: a security fix bounding decoded object-stream size merged, and the
 # published plugin kept serving the unfixed server until it was noticed by chance.
 # A step a person has to remember is one that eventually gets skipped, and an
@@ -41,11 +47,23 @@ jobs:
         with:
           path: dist-repo
 
-      - name: Check out PDF-Tools source
+      - name: Find the latest PDF-Tools release tag
+        id: release
+        run: |
+          tag=$(git ls-remote --tags --refs https://github.com/Open-Document-Alliance/PDF-Tools.git 'v*' \
+            | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -z "$tag" ]; then
+            echo "found no vX.Y.Z release tag in PDF-Tools (or could not list its tags)" >&2
+            exit 1
+          fi
+          echo "Latest release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check out PDF-Tools source at that tag
         uses: actions/checkout@v4
         with:
           repository: Open-Document-Alliance/PDF-Tools
-          ref: master
+          ref: refs/tags/${{ steps.release.outputs.tag }}
           path: source
           # Full history and tags. The plugin version is derived from
           # `git describe`, and actions/checkout clones at depth 1 by default,
@@ -57,14 +75,25 @@ jobs:
         with:
           node-version: 22.12
 
+      # check-plugin-freshness.mjs exits 0 when current, 1 when stale, and 2
+      # when it can't tell, which includes a published commit that isn't an
+      # ancestor of the release (main holds a build from elsewhere, such as a
+      # master build newer than the latest tag). Publishing then could roll
+      # Codex users back, so the run publishes nothing and fails, so a person
+      # looks.
       - name: Is the published plugin already current?
         id: freshness
         working-directory: source
         run: |
-          if node scripts/check-plugin-freshness.mjs; then
+          status=0
+          node scripts/check-plugin-freshness.mjs || status=$?
+          if [ "$status" -eq 0 ]; then
             echo "stale=false" >> "$GITHUB_OUTPUT"
-          else
+          elif [ "$status" -eq 1 ]; then
             echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::could not compare the published plugin with ${{ steps.release.outputs.tag }} (exit $status); main left as it is. See the freshness output above."
+            exit 1
           fi
 
       - name: Install source dependencies
