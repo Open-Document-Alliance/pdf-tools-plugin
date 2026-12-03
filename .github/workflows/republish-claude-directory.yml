@@ -132,3 +132,76 @@ jobs:
         run: |
           git -C "$GITHUB_WORKSPACE/dist-repo" config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           node scripts/publish-claude-plugin.mjs "$GITHUB_WORKSPACE/dist-repo" --push
+
+  # The directory listing edition: the hosted connector and its skill, with no
+  # hooks, local server, scripts or bundled runtime, which the directory accepts
+  # only from Verified organizations. It goes to its own branch,
+  # claude-directory-listing, with the same plugin name and path, so the
+  # listing can switch its tracked branch to claude-directory once the
+  # organization is Verified. claude-directory above stays the full plugin.
+  # Built from the same release tag, by .github/scripts/build-claude-listing.mjs.
+  listing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the latest PDF-Tools release tag
+        id: release
+        run: |
+          tag=$(git ls-remote --tags --refs https://github.com/Open-Document-Alliance/PDF-Tools.git 'v*' \
+            | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -z "$tag" ]; then
+            echo "found no vX.Y.Z release tag in PDF-Tools (or could not list its tags)" >&2
+            exit 1
+          fi
+          echo "Latest release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check out PDF-Tools source at that tag
+        uses: actions/checkout@v4
+        with:
+          repository: Open-Document-Alliance/PDF-Tools
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Only the build script and this edition's skill, not the 177 MB Codex
+      # plugin on this branch.
+      - name: Check out the listing build script and skill
+        uses: actions/checkout@v4
+        with:
+          path: tools
+          sparse-checkout: |
+            .github/scripts
+            .github/listing
+          persist-credentials: false
+
+      - name: Check out the claude-directory-listing branch, creating it the first time
+        run: |
+          git init -q listing
+          cd listing
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          status=0
+          git ls-remote --exit-code --heads origin claude-directory-listing >/dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch -q --depth 1 origin claude-directory-listing
+            git checkout -q -b claude-directory-listing FETCH_HEAD
+          elif [ "$status" -eq 2 ]; then
+            echo "claude-directory-listing does not exist yet; this run creates it as an orphan branch."
+            git symbolic-ref HEAD refs/heads/claude-directory-listing
+          else
+            echo "could not list this repository's branches (git exit $status)" >&2
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12
+
+      - name: Build and publish the listing edition
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git -C listing config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          node tools/.github/scripts/build-claude-listing.mjs --source source --checkout listing --push
