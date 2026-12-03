@@ -1,21 +1,22 @@
 ---
 name: pdf-tools-hosted
-description: Read, search, convert, fill, stamp and reorganize PDFs with the hosted PDF Tools server. Use when the person supplies a PDF as an attachment, a URL or inline data and wants text, Markdown, form filling, page changes or a visible signature stamp.
+description: Read, search, convert, fill, stamp and reorganize PDFs with the hosted PDF Tools server. Use when the person gives a PDF by public link, or agrees to send one inline, and wants text, Markdown, form filling, page changes or a visible signature stamp.
 ---
 
 # Hosted PDF Tools
 
-This server runs remotely. PDF attachments, URLs and inline PDFs are processed in memory and not stored. When the connection offers file uploads, uploaded files and download copies are held up to 2 hours for transfer, then deleted automatically. Each call takes one explicit document and returns its result in the response. It has no access to the person's files, folders, saved profiles or saved signatures.
+This edition of the PDF Tools plugin connects only to the hosted PDF Tools server, which runs remotely. It processes each PDF for one request and doesn't store it. It has no access to the person's files, folders, saved profiles or saved signatures. Claude doesn't pass file attachments to this connection.
 
 ## Supplying the document
 
 Use exactly one input per call:
 
-- `file`: an attachment the host provides (with a download URL). Prefer it when there is one.
-- `pdf_url`: a public HTTPS URL the server fetches itself, up to 25 MB.
+- `pdf_url`: a public HTTPS URL the server fetches itself, up to 25 MB and 200 pages.
 - `pdf_base64`: the PDF inline, up to 3 MB.
 
-A filename or a digest is not the document. Never publish a private document just to give the server a URL. For larger files, encrypted files, or files on the person's computer, point them to the local PDF Tools server (Claude plugin or desktop app).
+Don't use the `file` input or invent a download URL or file ID: this connection receives no attachments. A filename or a digest is not the document. Never publish a private document just to give the server a URL.
+
+Sending a PDF from the person's computer as `pdf_base64` uploads it to the hosted server. Ask first. For files on their computer that they'd rather keep local, files over 3 MB, encrypted files, or merging, point them to the full PDF Tools plugin for Claude Code or the PDF Tools desktop extension, which run on their machine.
 
 ## Reading
 
@@ -32,16 +33,17 @@ A filename or a digest is not the document. Never publish a private document jus
 
 ## Pages
 
-`select_pdf_pages` keeps or reorders pages, `rotate_pdf_pages` rotates exact pages, and `merge_pdfs` combines 2 to 5 attachments in order. Each returns a new copy and leaves the source unchanged.
+`select_pdf_pages` keeps or reorders pages and `rotate_pdf_pages` rotates exact pages. Each returns a new copy and leaves the source unchanged.
 
-`select_pdf_pages` and `merge_pdfs` copy page content only: the result has no fillable form fields, bookmarks or document metadata. Fill and flatten a form before selecting or merging its pages, or keep the filled original. `rotate_pdf_pages` keeps the document as it is apart from the rotation.
+`select_pdf_pages` copies page content only: the result has no fillable form fields, bookmarks or document metadata. Fill and flatten a form before selecting its pages, or keep the filled original. `rotate_pdf_pages` keeps the document as it is apart from the rotation.
+
+`merge_pdfs` takes only file attachments, which this connection doesn't receive, so this edition can't merge PDFs.
 
 ## Signatures
 
 - `detect_signature_zones` finds where a signature, initials, name or date belongs.
 - `apply_signature` draws a visible typed signature. It is a stamp, not a cryptographic or certificate-backed signature. It needs the person's own words stating their intent and the time they gave them. Never write those for them.
-- To send a document for a binding signature through Lumin, the person needs the separate signing connection (`/mcp/sign`), which has its own tools.
 
 ## Returning results
 
-New PDFs come back as base64 or, with `output_mode: "download"`, as a download card where the host supports it. The person must actually download and open the result; a card or a digest is not proof they have it. Keep the refusal codes the tools return (for example `TOO_LARGE_INLINE`, `ENCRYPTED`, `PRIVATE_ADDRESS`) and explain the next step rather than retrying the same call.
+Use the default `output_mode` (inline). New PDFs come back in the tool result as base64. Where you can write files, save the copy where the person asks, never over their original unless they say so, and tell them where it is. A digest is not proof they have the file. Keep the refusal codes the tools return (for example `TOO_LARGE_INLINE`, `ENCRYPTED`, `PRIVATE_ADDRESS`) and explain the next step rather than retrying the same call.
