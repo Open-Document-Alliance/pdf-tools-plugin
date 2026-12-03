@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.16.1+63.g8052ad4",
-  "digest": "229fd2405094f761c745527884a591cd79b2f1837dc7414d025728e05c91378b",
+  "plugin": "0.17.0",
+  "digest": "2fa61356eb02e6c262efe98cff60052662b2c89018b13ca190bd55437511f24c",
   "files": [
     {
       "path": "LICENSE",
@@ -13,12 +13,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "b61a2e5bf35430a681ea6c0f4ac9fc442bd0f5d3be4d05a3d1471f41a170770a",
+      "sha256": "4cdda529609c95fab2f9b441a8fb941db19a38c95d955fff850d7f0c07e7e1c0",
       "from": "runtime/install/package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "f809fb97238577ae3d02aeab4ad83de2deccc03cef3eda4e0b3358f408fc0bab",
+      "sha256": "0766f99218a23327fd0a4f044e9c22fc44584a6c22e69f1052e0896168a0d792",
       "from": "runtime/install/package.json"
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "810a3d7f65f181158b68642a14f172bc245e6ada5ece7c6c2e4b7dc0d3dcfa32"
+      "sha256": "91935c67ba6199ba39f51cb510bb300348a25d7272c0f0de597993721bce85f1"
     },
     {
       "path": "server/layout-extraction.js",
