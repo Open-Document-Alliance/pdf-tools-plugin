@@ -118,9 +118,9 @@ jobs:
       # this job's token. check-plugin-freshness.mjs reads main through the
       # unauthenticated API, which can fall back to a cached copy from before
       # the push; that failed correct publishes of v0.17.0 and v0.17.1. Only a
-      # transient API failure is retried, for about two minutes. A missing file
-      # or commit (404, 422), or a source commit at that SHA other than the
-      # release, fails the run at once.
+      # failed API call is retried, for about two minutes. PROVENANCE.md at that
+      # SHA naming a source commit other than the release fails the run at once,
+      # as does main not being at the pushed commit.
       - name: Confirm the published plugin is now current
         if: steps.freshness.outputs.stale == 'true'
         env:
@@ -139,12 +139,9 @@ jobs:
               break
             fi
             provenance=""
+            # A 404 or 422 is retried too: main is already at this SHA, so the
+            # API not finding it seconds after the push is most likely lag.
             cat api-error.txt >&2
-            # Not transient: the file or the commit isn't there.
-            if grep -qE 'HTTP (404|422)' api-error.txt; then
-              echo "::error::PROVENANCE.md isn't readable at $pushed (see the API error above)."
-              exit 1
-            fi
             if [ "$attempt" -lt 9 ]; then
               echo "Reading PROVENANCE.md at $pushed failed (attempt $attempt of 9); retrying in 15 s."
               sleep 15
