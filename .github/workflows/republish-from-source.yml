@@ -114,7 +114,46 @@ jobs:
           git -C "$GITHUB_WORKSPACE/dist-repo" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/publish-agent-plugin.mjs "$GITHUB_WORKSPACE/dist-repo" --push
 
+      # Read PROVENANCE.md at the exact commit the publish step pushed, with
+      # this job's token. check-plugin-freshness.mjs reads main through the
+      # unauthenticated API, which can fall back to a cached copy from before
+      # the push; that failed correct publishes of v0.17.0 and v0.17.1. Only a
+      # failed API call is retried, for about two minutes. PROVENANCE.md at that
+      # SHA naming a source commit other than the release fails the run at once,
+      # as does main not being at the pushed commit.
       - name: Confirm the published plugin is now current
         if: steps.freshness.outputs.stale == 'true'
-        working-directory: source
-        run: node scripts/check-plugin-freshness.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pushed=$(git -C dist-repo rev-parse HEAD)
+          expected=$(git -C source rev-parse HEAD)
+          remote=$(git -C dist-repo ls-remote origin refs/heads/main | cut -f1)
+          if [ "$remote" != "$pushed" ]; then
+            echo "::error::main is at ${remote:-nothing}, not the commit this run pushed ($pushed)."
+            exit 1
+          fi
+          provenance=""
+          for attempt in 1 2 3 4 5 6 7 8 9; do
+            if provenance=$(gh api -H "Accept: application/vnd.github.raw" "repos/${GITHUB_REPOSITORY}/contents/PROVENANCE.md?ref=${pushed}" 2>api-error.txt); then
+              break
+            fi
+            provenance=""
+            # A 404 or 422 is retried too: main is already at this SHA, so the
+            # API not finding it seconds after the push is most likely lag.
+            cat api-error.txt >&2
+            if [ "$attempt" -lt 9 ]; then
+              echo "Reading PROVENANCE.md at $pushed failed (attempt $attempt of 9); retrying in 15 s."
+              sleep 15
+            fi
+          done
+          if [ -z "$provenance" ]; then
+            echo "::error::could not read PROVENANCE.md at $pushed after 9 attempts."
+            exit 1
+          fi
+          built=$(grep -oE '/commit/[0-9a-f]{40}' <<<"$provenance" | head -n 1 | cut -d/ -f3)
+          if [ "$built" != "$expected" ]; then
+            echo "::error::PROVENANCE.md at $pushed names ${built:-no commit}, not ${{ steps.release.outputs.tag }} ($expected)."
+            exit 1
+          fi
+          echo "main is at $pushed, built from ${{ steps.release.outputs.tag }} ($expected)."
