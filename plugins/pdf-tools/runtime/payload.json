@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.17.0",
-  "digest": "2fa61356eb02e6c262efe98cff60052662b2c89018b13ca190bd55437511f24c",
+  "plugin": "0.17.1",
+  "digest": "f1c02f458e2c0d706b0e505c39ba88bcf1ba241bac3883c30ee238af8018b075",
   "files": [
     {
       "path": "LICENSE",
@@ -13,12 +13,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "4cdda529609c95fab2f9b441a8fb941db19a38c95d955fff850d7f0c07e7e1c0",
+      "sha256": "8f87cd808f476f158b49e944252e49a3ad7f4b989d64851aa0121d491fe043f9",
       "from": "runtime/install/package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "0766f99218a23327fd0a4f044e9c22fc44584a6c22e69f1052e0896168a0d792",
+      "sha256": "df9a3a24057db5572c3085c745f86e687e62deebda383c741302831f2393719e",
       "from": "runtime/install/package.json"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "path": "server/helpers.js",
-      "sha256": "8de47a22779ac98c6501cdc97dc31a24e756861b44af63c57a6e829a5654910e"
+      "sha256": "e6c6bb0ff63c6037ac5a045947835740b0306871f6ececb6c516b8fc2bf19d15"
     },
     {
       "path": "server/host-pdf-import.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "91935c67ba6199ba39f51cb510bb300348a25d7272c0f0de597993721bce85f1"
+      "sha256": "d2726857da482c94ae19b38e734556b8bf9cd64b476703780bcbdbb77f5f38ac"
     },
     {
       "path": "server/layout-extraction.js",
