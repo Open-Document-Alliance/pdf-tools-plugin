@@ -39,7 +39,6 @@ const PDF_LIB_ENCRYPTED_ERROR_MESSAGE = new EncryptedPDFError().message;
 export const PDF_LIB_ENCRYPTED_MESSAGE =
   "This PDF is encrypted and this operation cannot decrypt it: it reads the file with pdf-lib, "
   + "which has no decryption support, so supplying a password here will not help. "
-  + "Decrypt the file first (for example with qpdf) and retry. "
   + "To read an encrypted PDF as it is, use read_pdf_layout, convert_pdf_to_markdown, "
   + "or get_pdf_info after entering the password in the private window opened by unlock_pdf. Those tools decrypt with PDF.js.";
 
@@ -48,6 +47,12 @@ export const PDF_LIB_ENCRYPTED_MESSAGE =
 export const PDF_LIB_GEOMETRY_PASSWORD_DESCRIPTION =
   "Password for encrypted PDFs. PDF.js uses it, but this operation also loads page geometry with "
   + "pdf-lib, which cannot decrypt PDFs, so an encrypted document still fails with the correct password.";
+
+// For tools that read an encrypted file's page geometry through the qpdf read
+// path in memory (render_pdf_page, render_pdf_region, detect_form_boxes).
+export const DECRYPTED_GEOMETRY_PASSWORD_DESCRIPTION =
+  "Password for an encrypted PDF that needs one to open. An owner-locked PDF (one that opens without a "
+  + "password) needs none. The document is decrypted in memory only, never written to disk.";
 
 const PDF_FIELD_VALIDATION_SCHEMA_VERSION = "1.0";
 const UNSUPPORTED_DIRECTORY_FSYNC_ERRORS = new Set([
@@ -1112,6 +1117,7 @@ export const XFA_GUARDED_MUTATION_OPERATIONS = new Set([
   "apply_signature",
   "apply_text",
   "bulk_fill_from_csv",
+  "fill_flat_form",
   "fill_pdf",
   "prepare_signing_packet",
 ]);

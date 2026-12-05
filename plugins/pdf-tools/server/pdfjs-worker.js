@@ -38,9 +38,17 @@ import {
   validatePdfRegionBox,
 } from "./helpers.js";
 import {
+  deriveOperatorEvidence,
   extractPdfLayout,
   extractPdfLayoutForMarkdown,
 } from "./layout-extraction.js";
+import {
+  boxConfidence,
+  detectPageAnswerBoxes,
+  rasterRules,
+  suggestedPlacement,
+  viewportBoxToMediaBox,
+} from "./form-boxes.js";
 import {
   PDF_OBSERVATION_LIMITS,
   buildAnnotationObservation,
@@ -52,6 +60,7 @@ import {
   pageViewFromPdfjs,
 } from "./pdf-observations.js";
 import { withBoundedPdfFileSafely } from "./bounded-pdf-file.js";
+import { decryptPdfForRead } from "./qpdf-decrypt.js";
 
 const PROTOCOL_VERSION = 1;
 const MAX_REQUEST_BYTES = 64 * 1024;
@@ -92,6 +101,7 @@ let nextThreadSystemCommandId = 1;
 const OPERATION_OPTION_KEYS = new Map([
   ["analyze_pages", ["max_pages"]],
   ["detect_signature_zones", []],
+  ["detect_form_boxes", ["max_pages", "renderer_policy"]],
   ["observe_document", ["max_output_characters", "max_pages"]],
   [
     "extract_layout",
@@ -255,6 +265,10 @@ function validateOptions(operation, options) {
       );
       break;
     case "detect_signature_zones":
+      break;
+    case "detect_form_boxes":
+      boundedInteger(options.max_pages, "max_pages", 1, FORM_BOX_MAX_PAGES);
+      rendererPolicy(options.renderer_policy);
       break;
   }
 }
@@ -1808,11 +1822,11 @@ async function inspectPdfjsPageView(bytes, password, pageNumber, viewRegion = nu
   });
 }
 
-async function systemRenderPage(bytes, password, options) {
+export async function systemRenderPage(bytes, password, options) {
+  const geometryDocument = await systemRenderGeometry(bytes, password);
   if (process.platform !== "darwin") {
     throw new Error("The macOS system PDF renderer is unavailable on this platform.");
   }
-  const geometryDocument = await loadPdfLibGeometry(bytes, password);
   if (options.page > geometryDocument.getPageCount()) {
     throw new Error(
       `Page ${options.page} is out of range (1-${geometryDocument.getPageCount()}).`,
@@ -1876,8 +1890,62 @@ async function systemRenderPage(bytes, password, options) {
   });
 }
 
+export const ENCRYPTED_SYSTEM_RENDER_MESSAGE = "This PDF is encrypted, and the only page renderer available in this host "
+  + "is the macOS system renderer, which draws a copy of the page written to disk. PDF Tools does not write "
+  + "pages of an encrypted document to disk, so it cannot render this one here. Check the page in a PDF viewer "
+  + "instead, or use a host where the native renderer is available (such as Claude Code).";
+
+// Page geometry for the native renderer: pdf-lib reads it, and for an
+// encrypted file the qpdf read path decrypts it in memory first (no
+// password for an owner-locked file; a file that needs one is refused
+// without it). Nothing decrypted is written.
+async function renderGeometry(bytes, password, operation) {
+  try {
+    return await PDFDocument.load(bytes, password ? { password } : {});
+  } catch (error) {
+    if (!isPdfLibEncryptedError(error)) throw error;
+  }
+  const { plaintext } = await decryptPdfForRead(bytes, password, operation);
+  return await PDFDocument.load(plaintext, { updateMetadata: false });
+}
+
+// The macOS system renderer draws a one-page copy written to disk, and a
+// decrypted copy of an encrypted document is never written. Encryption is
+// read the way the renderer's own reader sees it (PDF.js follows startxref,
+// where pdf-lib can be misled by an extra cross-reference stream), and pdf-lib
+// is asked as well.
+const refuseEncryptedSystemRender = () => {
+  const refused = new Error(ENCRYPTED_SYSTEM_RENDER_MESSAGE);
+  refused.code = "PDF_RENDERER_UNAVAILABLE";
+  return refused;
+};
+
+export async function systemRenderGeometry(bytes, password) {
+  let encrypted;
+  try {
+    // getPermissions reads only the trailer's /Encrypt; getMetadata would also
+    // parse the XMP packet, which a hostile file makes arbitrarily costly.
+    encrypted = await withPdfjsDocument(bytes, password, async document =>
+      (await document.getPermissions()) !== null);
+  } catch (error) {
+    // A file PDF.js cannot open without a password is encrypted.
+    if (error?.name === "PasswordException") throw refuseEncryptedSystemRender();
+    throw error;
+  }
+  if (encrypted) throw refuseEncryptedSystemRender();
+  try {
+    return await PDFDocument.load(bytes, password ? { password } : {});
+  } catch (error) {
+    if (!isPdfLibEncryptedError(error)) throw error;
+    throw refuseEncryptedSystemRender();
+  }
+}
+
 async function nativeRenderPage(bytes, password, options) {
-  const geometryDocument = await loadPdfLibGeometry(bytes, password);
+  // The canvas first: without it this renderer cannot run, and nothing
+  // should be decrypted (or a password asked for) only to be refused.
+  await loadCanvas();
+  const geometryDocument = await renderGeometry(bytes, password, "render_pdf_page");
   if (options.page > geometryDocument.getPageCount()) {
     throw new Error(
       `Page ${options.page} is out of range (1-${geometryDocument.getPageCount()}).`,
@@ -1951,7 +2019,9 @@ export async function runRendererPolicy(policy, {
     throw new TypeError("renderer implementations must be functions.");
   }
   if (policy === "forced_unavailable") {
-    throw new Error("The requested system PDF renderer is unavailable.");
+    const unavailable = new Error("The requested system PDF renderer is unavailable.");
+    unavailable.code = "PDF_RENDERER_UNAVAILABLE";
+    throw unavailable;
   }
   if (policy === "system") {
     return await systemRenderer();
@@ -2031,7 +2101,8 @@ async function renderComparisonPage(bytes, password, options) {
 }
 
 async function nativeRenderRegion(bytes, password, options) {
-  const geometryDocument = await loadPdfLibGeometry(bytes, password);
+  await loadCanvas();
+  const geometryDocument = await renderGeometry(bytes, password, "render_pdf_region");
   if (options.page > geometryDocument.getPageCount()) {
     throw new Error(
       `Page ${options.page} is out of range (1-${geometryDocument.getPageCount()}).`,
@@ -2189,6 +2260,199 @@ async function analyzePages(bytes, password, options) {
   };
 }
 
+const FORM_BOX_MAX_PAGES = 20;
+const FORM_BOX_RASTER_SCALE = 2;
+
+// Answer boxes on a flat form, page by page: text, vector rules, and rules a
+// render shows (boxes painted as images), read in PDF.js viewport space and
+// returned in the canonical top-left, MediaBox-relative space.
+// Page geometry (MediaBox) for every page, read with pdf-lib. An encrypted
+// document is decrypted in memory for this through the qpdf read path, the
+// only way PDF Tools decrypts; nothing else is taken from the plaintext, and
+// it is never written. Null when the geometry cannot be read.
+async function formBoxGeometry(bytes, password) {
+  try {
+    return { document: await PDFDocument.load(bytes, { updateMetadata: false }), decrypted: false };
+  } catch (error) {
+    if (!isPdfLibEncryptedError(error)) throw error;
+  }
+  try {
+    const { plaintext } = await decryptPdfForRead(bytes, password, "detect_form_boxes");
+    const document = await PDFDocument.load(plaintext, { updateMetadata: false });
+    document.getPages();
+    return { document, decrypted: true };
+  } catch {
+    return { document: null, decrypted: true };
+  }
+}
+
+// Renders a page on white for the raster pass, at 2x, or 1x for a page too
+// large for that; null when even 1x is over the canvas limits.
+async function renderForRules(page, canvasFactory, rotation) {
+  for (const scale of [FORM_BOX_RASTER_SCALE, 1]) {
+    const viewport = page.getViewport({ scale, rotation });
+    let pixels;
+    try {
+      pixels = validateCanvasDimensions(viewport.width, viewport.height);
+    } catch (error) {
+      if (error?.code === PDF_RESOURCE_LIMIT_CODE) continue;
+      throw error;
+    }
+    const canvas = canvasFactory(pixels.width, pixels.height);
+    const context = canvas.getContext("2d");
+    context.fillStyle = "white";
+    context.fillRect(0, 0, pixels.width, pixels.height);
+    await page.render({ canvasContext: context, viewport }).promise;
+    return { image: context.getImageData(0, 0, pixels.width, pixels.height), scale, width: pixels.width, height: pixels.height };
+  }
+  return null;
+}
+
+// Answer boxes on a flat form, page by page: text, vector rules, and rules a
+// render shows (boxes painted as images), read in PDF.js viewport space and
+// returned in the canonical top-left, MediaBox-relative space.
+function renderCheck(nativeCanvas, policy, decrypted) {
+  if (nativeCanvas && policy !== "system" && policy !== "forced_unavailable") return "available";
+  const systemRenderer = policy === "system" || policy === "native_with_system_fallback";
+  if (!systemRenderer) return "unavailable";
+  return decrypted ? "unavailable_encrypted" : "available";
+}
+
+async function formBoxes(bytes, password, options) {
+  const { document: geometryDocument, decrypted } = await formBoxGeometry(bytes, password);
+  let canvasFactory = null;
+  try {
+    canvasFactory = await loadCanvas();
+  } catch {
+    canvasFactory = null;
+  }
+  return await withPdfjsDocument(bytes, password, async (document, pdfjs) => {
+    // Encrypted as PDF.js reads it too, so a file pdf-lib misreads as plain
+    // is reported as the system renderer will treat it.
+    // getPermissions reads only the trailer's /Encrypt, never the XMP packet.
+    const encrypted = decrypted || (await document.getPermissions()) !== null;
+    const pagesRead = Math.min(options.max_pages, document.numPages);
+    const pages = [];
+    const boxes = [];
+    for (let pageNumber = 1; pageNumber <= pagesRead; pageNumber += 1) {
+      const page = await document.getPage(pageNumber);
+      try {
+        // Read the page in whichever orientation its text is upright: most
+        // forms draw upright content (and a rotated page then shows it
+        // turned), some draw it turned so the rotated page reads upright.
+        const content = await page.getTextContent();
+        const printed = content.items.filter(item => typeof item.str === "string" && item.str.trim());
+        const uprightIn = candidate => printed.filter(item => {
+          const [a, b] = pdfjs.Util.transform(candidate.transform, item.transform);
+          return a > 0 && Math.abs(b) <= 0.01 * a;
+        }).length;
+        const displayed = page.getViewport({ scale: 1 });
+        const native = page.getViewport({ scale: 1, rotation: 0 });
+        const rotation = uprightIn(native) > uprightIn(displayed) ? 0 : page.rotate;
+        const viewport = rotation === page.rotate ? displayed : native;
+        const userUnit = page.userUnit || 1;
+        const libPage = geometryDocument?.getPages()[pageNumber - 1] ?? null;
+        const box = libPage ? getPageBoxGeometry(libPage) : null;
+        const text = printed.map(item => {
+          const [a, b, c, d, e, f] = pdfjs.Util.transform(viewport.transform, item.transform);
+          const size = Math.hypot(c, d);
+          return {
+            text: item.str,
+            x: e,
+            y: f - size,
+            width: item.width * userUnit,
+            height: size,
+            rotated: Math.abs(b) > 0.01 * Math.abs(a) || a < 0,
+          };
+        });
+        const words = text.filter(item => !item.rotated);
+        const evidence = deriveOperatorEvidence(pdfjs, await page.getOperatorList(), viewport.transform);
+        const truncated = evidence.ruled_rects.status === "truncated" || evidence.ruling_segments.truncated === true;
+        const vectorRules = evidence.ruling_segments.items.length + evidence.ruled_rects.items.length;
+        let pageEvidence = "text_and_rules";
+        if (!box) pageEvidence = "geometry_unavailable";
+        else if (printed.length === 0) pageEvidence = vectorRules === 0 ? "none" : "no_text";
+        else if (words.length === 0) pageEvidence = "no_upright_text";
+        // A page without upright text leaves every box unlabelled, and
+        // detection there has not been measured; a page whose geometry could
+        // not be read would place boxes at a guessed origin. Neither returns
+        // boxes, and neither is rendered.
+        let raster = "skipped";
+        let rasterSegments = [];
+        if (pageEvidence === "text_and_rules" && canvasFactory) {
+          const rendered = await renderForRules(page, canvasFactory, rotation);
+          if (rendered) {
+            rasterSegments = rasterRules(rendered.image.data, rendered.width, rendered.height, rendered.scale);
+            raster = "used";
+          } else {
+            raster = "page_too_large";
+          }
+        } else if (pageEvidence === "text_and_rules") {
+          raster = "unavailable";
+        }
+        const labelSize = words.length > 0
+          ? [...words.map(item => item.height)].sort((left, right) => left - right)[Math.floor(words.length / 2)] / userUnit
+          : 9;
+        const found = pageEvidence !== "text_and_rules" ? [] : detectPageAnswerBoxes({
+          text,
+          segments: evidence.ruling_segments.items,
+          rects: evidence.ruled_rects.items,
+          rasterSegments,
+          pageWidth: viewport.width,
+        });
+        pages.push({
+          page: pageNumber,
+          text_items: words.length,
+          rules: vectorRules + rasterSegments.length,
+          raster,
+          evidence_truncated: truncated,
+          boxes: found.length,
+          evidence: pageEvidence,
+        });
+        const mediaBox = box ? { x: box.originX, y: box.originY, width: box.width, height: box.height } : null;
+        // fill_flat_form draws in the page's unrotated space; content that
+        // reads upright only as the page is displayed needs the same turn.
+        const turn = rotation === 0 ? 0 : ((page.rotate % 360) + 360) % 360;
+        found.forEach((item, index) => {
+          const placed = viewportBoxToMediaBox(item, viewport.transform, mediaBox);
+          const suggested = suggestedPlacement({ ...item, ...placed, height: turn === 90 || turn === 270 ? placed.width : placed.height }, labelSize);
+          boxes.push({
+            id: `p${pageNumber}-${String(index + 1).padStart(3, "0")}`,
+            page: pageNumber,
+            kind: item.kind,
+            label: item.label ?? "",
+            ...placed,
+            ...(item.line ? { line: true } : {}),
+            ...(item.cells ? { cells: item.cells } : {}),
+            source: item.source,
+            confidence: boxConfidence(item),
+            suggested: turn ? { ...suggested, rotate: turn } : suggested,
+          });
+        });
+      } finally {
+        page.cleanup();
+      }
+    }
+    return {
+      total_pages: document.numPages,
+      pages_read: pagesRead,
+      // Whether render_pdf_page can draw this file here: the native renderer
+      // needs the canvas; without it the macOS system renderer is the only
+      // one, and it takes no encrypted file.
+      render_check: renderCheck(canvasFactory !== null, options.renderer_policy, encrypted),
+      pages,
+      boxes,
+      page_geometry: pages.map(({ page: pageNumber }) => {
+        const libPage = geometryDocument?.getPages()[pageNumber - 1] ?? null;
+        const box = libPage ? getPageBoxGeometry(libPage) : null;
+        return box
+          ? { page: pageNumber, origin_x: box.originX, origin_y: box.originY, width: box.width, height: box.height }
+          : null;
+      }).filter(Boolean),
+    };
+  }, { render: canvasFactory !== null });
+}
+
 async function signatureZones(bytes, password) {
   const pdfjs = await loadPdfjs();
   let pdfDocument;
@@ -2312,6 +2576,12 @@ async function performOperation(request, sourceBytes) {
         sourceBytes,
         request.password,
       ) };
+    case "detect_form_boxes":
+      return { binary: null, result: await formBoxes(
+        sourceBytes,
+        request.password,
+        request.options,
+      ) };
   }
   throw new TypeError(`Unsupported PDF.js operation: ${request.operation}.`);
 }
@@ -2418,7 +2688,11 @@ export async function executePdfjsWorkerRequest(inputRequest) {
         } catch (error) {
           // PDF.js re-wraps errors thrown inside its worker, so the class does
           // not survive; the call's budget records that a limit was reached.
-          throw error instanceof DecodeBudgetExceeded || decodeLimitReached() ? decodeLimitError() : error;
+          if (error instanceof DecodeBudgetExceeded || decodeLimitReached()) throw decodeLimitError();
+          // Mapped here as well as where a worker reports an error, so the
+          // in-process path (Claude Desktop) gives the same unlock_pdf
+          // guidance and code as the isolated ones.
+          throw passwordError(error, pdfjsLib) ?? error;
         }
       }, RENDER_OPERATIONS.has(request.operation) ? { maxImagePixels: MAX_CANVAS_PIXELS } : {});
     },

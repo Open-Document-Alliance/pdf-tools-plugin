@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.17.1",
-  "digest": "f1c02f458e2c0d706b0e505c39ba88bcf1ba241bac3883c30ee238af8018b075",
+  "plugin": "0.18.0",
+  "digest": "3f253f760e5535fd4f02a93e4933944719ba00adcc59e36fc1753c23bcaa95ee",
   "files": [
     {
       "path": "LICENSE",
@@ -13,17 +13,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "8f87cd808f476f158b49e944252e49a3ad7f4b989d64851aa0121d491fe043f9",
+      "sha256": "a7603bea0a7ee91d8d97ac6c03968245abab7900ca9554fb7fba40e1e25dcae7",
       "from": "runtime/install/package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "df9a3a24057db5572c3085c745f86e687e62deebda383c741302831f2393719e",
+      "sha256": "e1ded2ab86e0426aac88532715513b64b57a34aaca0a0a5a662aad23db43aa6a",
       "from": "runtime/install/package.json"
     },
     {
       "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/SKILL.md",
-      "sha256": "94d06162e7d6521177f54ec01b596a09cd34c828e15d261b086cc61948ac8681"
+      "sha256": "e9851d42b97e85756b2c93ad1e4a4d7c6cc32ca555511ce2b95eaf52de47db6e"
     },
     {
       "path": "plugins/pdf-tools-workflow/skills/pdf-tools-workflow/agents/openai.yaml",
@@ -78,8 +78,16 @@
       "sha256": "4c2acc1aec408056b93ca82d654488ea8dceb7a33a38b17fe20b07a8cdd06f7d"
     },
     {
+      "path": "server/flat-form.js",
+      "sha256": "a0c153db29046d0e89de35077612ce1994baa121796e83525076ddfdbecf406e"
+    },
+    {
+      "path": "server/form-boxes.js",
+      "sha256": "1fc2c865bfdcc4382b3f8b8769a3f2d4a16b72ac93957c2cd148365cc79f952c"
+    },
+    {
       "path": "server/helpers.js",
-      "sha256": "e6c6bb0ff63c6037ac5a045947835740b0306871f6ececb6c516b8fc2bf19d15"
+      "sha256": "9195f3663accb33bf8fba6ff6be532b41458fafe72915f23ce61d54283e4ce61"
     },
     {
       "path": "server/host-pdf-import.js",
@@ -91,11 +99,11 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "d2726857da482c94ae19b38e734556b8bf9cd64b476703780bcbdbb77f5f38ac"
+      "sha256": "cf7c89ee523149a896b39f84628a5bce6e65a5e8bc147558f76adb53e86fb605"
     },
     {
       "path": "server/layout-extraction.js",
-      "sha256": "73448ebadf2fc8f6dad6048334fea90450bcfd9a9ab7d174c930e292e129834e"
+      "sha256": "63342df18a4ef5f675230ae550ae6a462dcd170ea2d2e22fe43e32921ca167be"
     },
     {
       "path": "server/local-ocr-jobs.js",
@@ -143,7 +151,7 @@
     },
     {
       "path": "server/output-schemas.js",
-      "sha256": "718da5781819f098fcfdf0dcb2ffaeccd4935a34258fba4842308c2f82e2bb44"
+      "sha256": "c05cd0b1b35f5ce3e726aaf5240d003ad8ddf3a725c50abb6268b7b4025b6171"
     },
     {
       "path": "server/page-label-carry.js",
@@ -151,7 +159,7 @@
     },
     {
       "path": "server/pdf-comparison.js",
-      "sha256": "db1c91bd87e308f1ff4d071eb32ee57ac9cd4f621d2d07419d0989df4c6681f6"
+      "sha256": "d5030b2cc5019ed6d121d1d5c8092f74e949db11086c812c37ff7ef171fb1277"
     },
     {
       "path": "server/pdf-lib-rss-monitor.js",
@@ -159,11 +167,11 @@
     },
     {
       "path": "server/pdf-lib-subprocess.js",
-      "sha256": "931df85a7093bad44e133535985b2e1916df66c1a2489950976c13b86c4385a8"
+      "sha256": "897bc46c50dee9f075ffa9951cbaeecf18d663249496b7dc2280825bc2683e58"
     },
     {
       "path": "server/pdf-lib-worker.js",
-      "sha256": "f4b29fa9968d732d6fa75970f6c7b6701a4417b134647938272a948f7d7e6075"
+      "sha256": "f1c84ca87c81297458e1ec234fadbb85fdb9c21338e5a5ba30401a84e02bf1f7"
     },
     {
       "path": "server/pdf-observations.js",
@@ -175,11 +183,11 @@
     },
     {
       "path": "server/pdfjs-subprocess.js",
-      "sha256": "04648896bb0ece83272626ebedd608f13515b102d6ec5ab6c1deec365543fa27"
+      "sha256": "b1c3dacd5ed548116c1130ba080e09c7b43b06790786069bb795c96f02bfc040"
     },
     {
       "path": "server/pdfjs-worker.js",
-      "sha256": "bbe1fd0e064f3aea17e354f7dc857511af765a07dab2f9c148ce7cfe1728f9db"
+      "sha256": "26c0b2dfd8e009df12f9208265829b4bce83531550418af269e98ac35f733cea"
     },
     {
       "path": "server/private-pdf-credentials.js",
@@ -191,7 +199,7 @@
     },
     {
       "path": "server/qpdf-decrypt.js",
-      "sha256": "daa77fce31c25cb65ab678058fde8cb881e36667d3b96cc48ff2a10bbbac17b1"
+      "sha256": "505276b10c41d976b619a4f8b4cc1ad978b330287f4c07c5e7ecce5e264c86da"
     },
     {
       "path": "server/resource-uri.js",
@@ -244,6 +252,162 @@
     {
       "path": "server/xmp-metadata.js",
       "sha256": "446eda70381f287003a77c144f625991466a7dcca5b24a8156b5cdcd7e0bbaeb"
+    },
+    {
+      "path": "vendor/fontkit-bundle/NOTICE.md",
+      "sha256": "fc587a376288dc35511123204aa95082835758b33d8b49a3b406ebd08561e964"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/@babel__helpers@7.9.6.txt",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/@pdf-lib__fontkit@1.1.1.upstream-foliojs-fontkit.txt",
+      "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/@pdf-lib__restructure@0.0.1.upstream-devongovett-restructure.txt",
+      "sha256": "c0df7f551401f8f80197ff31bf69b8cd23727d127423403282514d242a3ab132"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/@pdf-lib__unicode-properties@0.0.1.txt",
+      "sha256": "43439dbd4f43837aadab215cdbe5a422cc6323a50c4ea84d8d6bbc3671666a1d"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/@rollup__plugin-commonjs@11.1.0.txt",
+      "sha256": "7b8136f76c483d03597500bfa991aae9be68d4629e1121cbf9b93aa727efe305"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/SPDX-Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/SPDX-ISC.txt",
+      "sha256": "521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/SPDX-MIT.txt",
+      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/base64-arraybuffer@0.1.5.txt",
+      "sha256": "f3eca6ff762533fa5a77caf954a143e48afa204668cf97dce758c45a9e006be3"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/base64-js@1.3.0.txt",
+      "sha256": "136239d1783a151cdbf6fd7935dd945082b9d0ee2cbb8497cc0ae49e8a743a47"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/base64-js@1.3.1.txt",
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/buffer@5.6.0.txt",
+      "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/clone@1.0.4.txt",
+      "sha256": "3fb0857ef0133928cf72c88dfc464e931486e88778961eedec25585e2321507f"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/deep-equal@1.1.1.txt",
+      "sha256": "4839125439c51ef70db530780f90cfa90e3a09b7e18694fc914d5daa2e463d14"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/define-properties@1.1.3.txt",
+      "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/es-abstract@1.17.5.txt",
+      "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/function-bind@1.1.1.txt",
+      "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/has-symbols@1.0.1.txt",
+      "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/has@1.0.3.txt",
+      "sha256": "4fe5fd7b3318def0b74f8bf8c9276403f01da628fa8888822661519d80f237d3"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/iconv-lite@0.4.24.txt",
+      "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/ieee754@1.1.13.txt",
+      "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/is-arguments@1.0.4.txt",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/is-date-object@1.0.2.txt",
+      "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/is-regex@1.0.5.txt",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/object-is@1.1.2.txt",
+      "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/object-keys@1.1.1.txt",
+      "sha256": "5640e5cbe2e9f57f6ccfdd8dbfbeadb875495bdbcb69d2666ce3177ccd0942e4"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/pako@1.0.11.txt",
+      "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/pako@1.0.11.zlib-notice.txt",
+      "sha256": "976b1cf2dcf7d71ad4dd7799d30da84d19323983500e4bb123d0d5414db876b3"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/process-es6@0.11.6.txt",
+      "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/regexp.prototype.flags@1.3.0.txt",
+      "sha256": "0c3fb74dd54705869d561cb765495b64c4dada8a127e9cd3390303cd7cb8a770"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/safer-buffer@2.1.2.txt",
+      "sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/string_decoder@0.10.31.txt",
+      "sha256": "21a82bbee91262a076c2e34533d51d73475d55e889f1c42cf884c86b2a0d5773"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/tiny-inflate@1.0.2.upstream-devongovett-tiny-inflate.txt",
+      "sha256": "c0df7f551401f8f80197ff31bf69b8cd23727d127423403282514d242a3ab132"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/tiny-inflate@1.0.3.txt",
+      "sha256": "c0df7f551401f8f80197ff31bf69b8cd23727d127423403282514d242a3ab132"
+    },
+    {
+      "path": "vendor/fontkit-bundle/licenses/unicode-trie@0.3.1.upstream-devongovett-unicode-trie.txt",
+      "sha256": "43439dbd4f43837aadab215cdbe5a422cc6323a50c4ea84d8d6bbc3671666a1d"
+    },
+    {
+      "path": "vendor/fonts/NOTICE.md",
+      "sha256": "01bc3a3bd8902b5f604ac34791262dac3deb1e470f4d73a88168cd468e065a59"
+    },
+    {
+      "path": "vendor/fonts/NotoSans-Regular.ttf",
+      "sha256": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823"
+    },
+    {
+      "path": "vendor/fonts/OFL.txt",
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
     },
     {
       "path": "vendor/qpdf-wasm/runtime/BUILD-INPUTS.json",
