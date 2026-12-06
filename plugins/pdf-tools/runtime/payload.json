@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.18.0",
-  "digest": "3f253f760e5535fd4f02a93e4933944719ba00adcc59e36fc1753c23bcaa95ee",
+  "plugin": "0.18.1",
+  "digest": "71ef55d319f63ed235772977856b32a4fe68a93382ba2fd8f02bd8080547c900",
   "files": [
     {
       "path": "LICENSE",
@@ -13,12 +13,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "a7603bea0a7ee91d8d97ac6c03968245abab7900ca9554fb7fba40e1e25dcae7",
+      "sha256": "92e7335d36f2e11fc16fde29122e91faf0466fd85ce1946faa43ac1e43387da6",
       "from": "runtime/install/package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "e1ded2ab86e0426aac88532715513b64b57a34aaca0a0a5a662aad23db43aa6a",
+      "sha256": "f8f27e3a3536698394870d93e7e0a78e28206c7da907da973f38687117eb1d88",
       "from": "runtime/install/package.json"
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "path": "server/form-boxes.js",
-      "sha256": "1fc2c865bfdcc4382b3f8b8769a3f2d4a16b72ac93957c2cd148365cc79f952c"
+      "sha256": "c7d5a32364e6cff90dc1d7ac80a5b8f8dbd037bd738246b253f2cec93d128d4c"
     },
     {
       "path": "server/helpers.js",
@@ -99,11 +99,11 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "cf7c89ee523149a896b39f84628a5bce6e65a5e8bc147558f76adb53e86fb605"
+      "sha256": "4b008d6c6e5cca50f8249efa39f4fcb1312f44d2f1fa40eb90a935f0001e3471"
     },
     {
       "path": "server/layout-extraction.js",
-      "sha256": "63342df18a4ef5f675230ae550ae6a462dcd170ea2d2e22fe43e32921ca167be"
+      "sha256": "9922f39c9a3f0ba420494b8939b7d322101da4ec932b49f4e1b9aa8fdeb845e7"
     },
     {
       "path": "server/local-ocr-jobs.js",
@@ -151,7 +151,7 @@
     },
     {
       "path": "server/output-schemas.js",
-      "sha256": "c05cd0b1b35f5ce3e726aaf5240d003ad8ddf3a725c50abb6268b7b4025b6171"
+      "sha256": "4eec03e6b565d90ddfd149e809590a4cecbea5a04c418d87a2ce8a1d451ba793"
     },
     {
       "path": "server/page-label-carry.js",
@@ -187,7 +187,7 @@
     },
     {
       "path": "server/pdfjs-worker.js",
-      "sha256": "26c0b2dfd8e009df12f9208265829b4bce83531550418af269e98ac35f733cea"
+      "sha256": "2ce0124b1264769e8d829227a60457e5bb7a897281ee75ce0bd143b843543237"
     },
     {
       "path": "server/private-pdf-credentials.js",
