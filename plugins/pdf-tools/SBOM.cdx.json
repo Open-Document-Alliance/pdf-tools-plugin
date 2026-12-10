@@ -2,15 +2,15 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:65ecb2a3-1974-586a-af5c-1af74d46e35a",
+  "serialNumber": "urn:uuid:232409ac-a61e-5ceb-b2f9-ac7e4397ae4c",
   "version": 1,
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "pkg:npm/pdf-tools@0.18.1",
+      "bom-ref": "pkg:npm/pdf-tools@0.18.2",
       "name": "pdf-tools",
-      "version": "0.18.1",
-      "purl": "pkg:npm/pdf-tools@0.18.1",
+      "version": "0.18.2",
+      "purl": "pkg:npm/pdf-tools@0.18.2",
       "licenses": [
         {
           "license": {
@@ -4253,7 +4253,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:npm/pdf-tools@0.18.1",
+      "ref": "pkg:npm/pdf-tools@0.18.2",
       "dependsOn": [
         "urn:pdf-tools:npm-lock:740309c185ab35ba5cc3194056f3aa43",
         "urn:pdf-tools:npm-lock:5b23341df6f6d6cafe1bfe196b4d513e",
