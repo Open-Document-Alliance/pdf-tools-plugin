@@ -4,6 +4,6 @@ Everything on this branch is generated. Don't edit it here.
 
 | | |
 |---|---|
-| Plugin version | `0.18.1` |
-| Built from | [`9d24d8dc0850ab0d317b562a9d1357d7bdc5a41b`](https://github.com/Open-Document-Alliance/PDF-Tools/commit/9d24d8dc0850ab0d317b562a9d1357d7bdc5a41b) (`v0.18.1`) |
+| Plugin version | `0.18.2` |
+| Built from | [`aedb53de7636ff9b5356136b0b4ab88598c2a5ea`](https://github.com/Open-Document-Alliance/PDF-Tools/commit/aedb53de7636ff9b5356136b0b4ab88598c2a5ea) (`v0.18.2`) |
 | Skill and README | pdf-tools-plugin `.github/listing` and `.github/scripts/build-claude-listing.mjs` |

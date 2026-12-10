@@ -1,7 +1,7 @@
 {
   "name": "pdf-tools",
   "displayName": "PDF Tools",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "description": "Read, search and convert PDFs, fill forms, and select, reorder or rotate pages into new copies, using the hosted PDF Tools server. This edition runs nothing on your computer. For files on your computer, use the full PDF Tools plugin or the PDF Tools desktop extension.",
   "author": {
     "name": "Open Document Alliance",
