@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "plugin": "0.18.1",
-  "digest": "71ef55d319f63ed235772977856b32a4fe68a93382ba2fd8f02bd8080547c900",
+  "plugin": "0.18.2",
+  "digest": "b171651db4ad6d6a6a8a47863fb61c07745d213368fc05feed33e81391f29cea",
   "files": [
     {
       "path": "LICENSE",
@@ -13,12 +13,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "92e7335d36f2e11fc16fde29122e91faf0466fd85ce1946faa43ac1e43387da6",
+      "sha256": "152334597eda3cdc2bd8913bf658c29451b26f8eb86a85e12667df6de7d3dbc3",
       "from": "runtime/install/package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "f8f27e3a3536698394870d93e7e0a78e28206c7da907da973f38687117eb1d88",
+      "sha256": "a78fa4636b2b56abc28b3731571985d46b314c8e7bcd4033b41e249e1d85a42a",
       "from": "runtime/install/package.json"
     },
     {
@@ -79,11 +79,11 @@
     },
     {
       "path": "server/flat-form.js",
-      "sha256": "a0c153db29046d0e89de35077612ce1994baa121796e83525076ddfdbecf406e"
+      "sha256": "ebf044d02e0a82fe11913d63bfedbb7c6fe596bf0baa778da957babb67df5cf7"
     },
     {
       "path": "server/form-boxes.js",
-      "sha256": "c7d5a32364e6cff90dc1d7ac80a5b8f8dbd037bd738246b253f2cec93d128d4c"
+      "sha256": "e0cb29a32544771122c52608f3f63e275d1bd193f63764e5e3130b4eb84b3bbf"
     },
     {
       "path": "server/helpers.js",
@@ -99,7 +99,7 @@
     },
     {
       "path": "server/index.js",
-      "sha256": "4b008d6c6e5cca50f8249efa39f4fcb1312f44d2f1fa40eb90a935f0001e3471"
+      "sha256": "1aea2389a203c23fa7791fa5dcca92343364ae3e002bb682008cf53d371fc403"
     },
     {
       "path": "server/layout-extraction.js",
@@ -151,7 +151,7 @@
     },
     {
       "path": "server/output-schemas.js",
-      "sha256": "4eec03e6b565d90ddfd149e809590a4cecbea5a04c418d87a2ce8a1d451ba793"
+      "sha256": "5771562cbf58c082a691132c4fdb7ff6a0e2a2cb1663aefa8bf36894dc684bc7"
     },
     {
       "path": "server/page-label-carry.js",
